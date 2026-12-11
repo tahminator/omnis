@@ -492,7 +492,7 @@ export const REPOSITORIES = {
     repositorySettingOverrides: {},
     mainBranchProtectionOverrides: {},
   },
-  "dockerfiles": {
+  dockerfiles: {
     bootstrap: false,
     oldName: undefined,
     visibility: "public",
