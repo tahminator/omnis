@@ -764,12 +764,12 @@ export const REPOSITORIES = {
     monorepo: false,
     requireLinearHistory: true,
     requirePullRequest: true,
-    collaborators: ["az2924"],
+    collaborators: ["az2924", "manofshad"],
     mainBranchProtectionBypass: [],
     repositorySettingOverrides: {},
     mainBranchProtectionOverrides: {
       pullRequest: {
-        requiredApprovingReviewCount: 1,
+        requiredApprovingReviewCount: 0,
       },
       requiredStatusChecks: {
         requiredChecks: [
