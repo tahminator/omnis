@@ -16,6 +16,9 @@ importers:
       "@pulumi/azuread":
         specifier: ^6.9.0
         version: 6.11.2(typescript@6.0.3)
+      "@pulumi/cloudflare":
+        specifier: ^6.25.0
+        version: 6.25.0(typescript@6.0.3)
       "@pulumi/github":
         specifier: ^6.12.2
         version: 6.15.1(typescript@6.0.3)
@@ -877,6 +880,12 @@ packages:
     resolution:
       {
         integrity: sha512-n+9Q0onwDJAyg/t+Dn+sYl82uIMa5alCtJKTlGGZd/MB0nKa7GPxgbHDRumIX60lfUGqAVTSHhTo5dGxygexqw==,
+      }
+
+  "@pulumi/cloudflare@6.25.0":
+    resolution:
+      {
+        integrity: sha512-5hhE7GqskZD0gXAPpFehRDiJlFE6DBhjrb2b2YdpUEPtt2hsOgITtWG5qg4CpX6UNcqkyjyZCumbgQ0REngtZw==,
       }
 
   "@pulumi/github@6.15.1":
@@ -4523,6 +4532,14 @@ snapshots:
       - typescript
 
   "@pulumi/azuread@6.11.2(typescript@6.0.3)":
+    dependencies:
+      "@pulumi/pulumi": 3.280.0(typescript@6.0.3)
+    transitivePeerDependencies:
+      - supports-color
+      - ts-node
+      - typescript
+
+  "@pulumi/cloudflare@6.25.0(typescript@6.0.3)":
     dependencies:
       "@pulumi/pulumi": 3.280.0(typescript@6.0.3)
     transitivePeerDependencies:

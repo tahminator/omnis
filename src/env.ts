@@ -11,6 +11,9 @@ export function optional(key: string): string | undefined {
 }
 
 export const env = {
+  cloudflare: {
+    apiToken: required("CLOUDFLARE_API_TOKEN"),
+  },
   github: {
     // APP
     appId: required("GITHUB_APP_APP_ID"),
