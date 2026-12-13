@@ -774,7 +774,7 @@ export const REPOSITORIES = {
     oldName: undefined,
     visibility: "public",
     description: "Finance for the people",
-    homepageUrl: undefined,
+    homepageUrl: "fin.tahmid.io",
     monorepo: false,
     requireLinearHistory: true,
     requirePullRequest: true,
