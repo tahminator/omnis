@@ -773,7 +773,7 @@ export const REPOSITORIES = {
     bootstrap: false,
     oldName: undefined,
     visibility: "public",
-    description: "Finance for two",
+    description: "Finance for the people",
     homepageUrl: undefined,
     monorepo: false,
     requireLinearHistory: true,
