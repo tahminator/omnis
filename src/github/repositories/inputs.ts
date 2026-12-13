@@ -780,7 +780,10 @@ export const REPOSITORIES = {
     requirePullRequest: true,
     collaborators: ["az2924", "manofshad"],
     mainBranchProtectionBypass: [],
-    repositorySettingOverrides: {},
+    repositorySettingOverrides: {
+      allowRebaseMerge: false,
+      allowSquashMerge: true,
+    },
     mainBranchProtectionOverrides: {
       pullRequest: {
         requiredApprovingReviewCount: 0,
