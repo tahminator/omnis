@@ -808,15 +808,6 @@ export const REPOSITORIES = {
           },
         ],
       },
-      mergeQueue: {
-        mergeMethod: "SQUASH",
-        groupingStrategy: "ALLGREEN",
-        maxEntriesToBuild: 5,
-        minEntriesToMerge: 1,
-        maxEntriesToMerge: 5,
-        minEntriesToMergeWaitMinutes: 5,
-        checkResponseTimeoutMinutes: 60,
-      },
     },
   },
 } as const satisfies Record<RepositoryName, GithubRepository>;
