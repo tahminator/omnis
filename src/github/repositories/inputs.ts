@@ -32,7 +32,7 @@ type GithubRepository = {
   /** set to `true` when repository has not been seen by Pulumi yet. Set to `false` after Pulumi has successfully reconciled state __AFTER MERGING SAID CHANGE__. */
   bootstrap: boolean;
   /** Initialize newly created repositories with an initial README commit. */
-  autoInit?: boolean;
+  autoInit: boolean;
   /** The actual GitHub repository name. Defaults to the config key when omitted. You should only use this when renaming a repository without having it being deleted. */
   oldName?: string;
   /** GitHub usernames invited to this repository. Personal repos only support write-level collaborators, so every listed user gets push access. */
@@ -88,6 +88,7 @@ export const DEFAULT_MAIN_BRANCH_PROTECTIONS: RepositoryRulesetRules = {
 export const REPOSITORIES = {
   abclang: {
     bootstrap: false,
+    autoInit: false,
     oldName: undefined,
     visibility: "public",
     description: "Custom interpreter written in Rust",
@@ -108,6 +109,7 @@ export const REPOSITORIES = {
   },
   aerospace: {
     bootstrap: false,
+    autoInit: false,
     oldName: undefined,
     visibility: "public",
     description: "Aerospace config",
@@ -122,6 +124,7 @@ export const REPOSITORIES = {
   },
   borders: {
     bootstrap: false,
+    autoInit: false,
     oldName: undefined,
     visibility: "public",
     description: "Borders config",
@@ -136,6 +139,7 @@ export const REPOSITORIES = {
   },
   "ccny-byte-hacks-2025": {
     bootstrap: false,
+    autoInit: false,
     oldName: undefined,
     visibility: "public",
     description: "WINNER: BYTE Hacks 2025",
@@ -150,6 +154,7 @@ export const REPOSITORIES = {
   },
   codeforces: {
     bootstrap: false,
+    autoInit: false,
     oldName: undefined,
     visibility: "public",
     description: undefined,
@@ -164,6 +169,7 @@ export const REPOSITORIES = {
   },
   "Coolify-TypeScript-SDK": {
     bootstrap: false,
+    autoInit: false,
     oldName: undefined,
     visibility: "public",
     description:
@@ -179,6 +185,7 @@ export const REPOSITORIES = {
   },
   "csci-39548-final": {
     bootstrap: false,
+    autoInit: false,
     oldName: undefined,
     visibility: "public",
     description: undefined,
@@ -193,6 +200,7 @@ export const REPOSITORIES = {
   },
   dotfiles: {
     bootstrap: false,
+    autoInit: false,
     oldName: undefined,
     visibility: "public",
     description: "My config files",
@@ -213,6 +221,7 @@ export const REPOSITORIES = {
   },
   dots: {
     bootstrap: false,
+    autoInit: false,
     oldName: undefined,
     visibility: "public",
     description:
@@ -228,6 +237,7 @@ export const REPOSITORIES = {
   },
   ginny: {
     bootstrap: false,
+    autoInit: false,
     oldName: undefined,
     visibility: "public",
     description: undefined,
@@ -242,6 +252,7 @@ export const REPOSITORIES = {
   },
   "go-example": {
     bootstrap: false,
+    autoInit: false,
     oldName: undefined,
     visibility: "public",
     description: undefined,
@@ -256,6 +267,7 @@ export const REPOSITORIES = {
   },
   "go-live-example": {
     bootstrap: false,
+    autoInit: false,
     oldName: undefined,
     visibility: "public",
     description: undefined,
@@ -270,6 +282,7 @@ export const REPOSITORIES = {
   },
   "hackrpi-project": {
     bootstrap: false,
+    autoInit: false,
     oldName: undefined,
     visibility: "public",
     description: "HackRPI | Odyssey - To help you enjoy your daily commute",
@@ -284,6 +297,7 @@ export const REPOSITORIES = {
   },
   "healing-hand": {
     bootstrap: false,
+    autoInit: false,
     oldName: undefined,
     visibility: "public",
     description: "Healing Hand Initiative Webpage",
@@ -298,6 +312,7 @@ export const REPOSITORIES = {
   },
   hunterhacks2025: {
     bootstrap: false,
+    autoInit: false,
     oldName: undefined,
     visibility: "public",
     description: "Hunter Hacks 2025 | AllerFree",
@@ -312,6 +327,7 @@ export const REPOSITORIES = {
   },
   "instalock-web": {
     bootstrap: false,
+    autoInit: false,
     oldName: undefined,
     visibility: "public",
     description:
@@ -357,6 +373,7 @@ export const REPOSITORIES = {
   },
   "k8s-personal": {
     bootstrap: false,
+    autoInit: false,
     oldName: undefined,
     visibility: "public",
     description: undefined,
@@ -377,6 +394,7 @@ export const REPOSITORIES = {
   },
   leetcode: {
     bootstrap: false,
+    autoInit: false,
     oldName: undefined,
     visibility: "public",
     description: undefined,
@@ -397,6 +415,7 @@ export const REPOSITORIES = {
   },
   "none-ls.nvim": {
     bootstrap: false,
+    autoInit: false,
     oldName: undefined,
     visibility: "public",
     description:
@@ -412,6 +431,7 @@ export const REPOSITORIES = {
   },
   nvim: {
     bootstrap: false,
+    autoInit: false,
     oldName: undefined,
     visibility: "public",
     description: "My Neovim config",
@@ -426,6 +446,7 @@ export const REPOSITORIES = {
   },
   omnis: {
     bootstrap: false,
+    autoInit: false,
     oldName: undefined,
     visibility: "public",
     description: "Infrastructure-as-code via Pulumi",
@@ -454,6 +475,7 @@ export const REPOSITORIES = {
   },
   "open-api": {
     bootstrap: false,
+    autoInit: false,
     oldName: undefined,
     visibility: "public",
     description: "A Monorepo of various packages to power OpenAPI in node",
@@ -468,6 +490,7 @@ export const REPOSITORIES = {
   },
   "pantry-pal": {
     bootstrap: false,
+    autoInit: false,
     oldName: undefined,
     visibility: "public",
     description: "Pantry Pal",
@@ -482,6 +505,7 @@ export const REPOSITORIES = {
   },
   "pg-aws": {
     bootstrap: false,
+    autoInit: false,
     oldName: undefined,
     visibility: "public",
     description: undefined,
@@ -496,6 +520,7 @@ export const REPOSITORIES = {
   },
   dockerfiles: {
     bootstrap: false,
+    autoInit: false,
     oldName: undefined,
     visibility: "public",
     description: "Toolsets and software baked into static Docker images",
@@ -510,6 +535,7 @@ export const REPOSITORIES = {
   },
   pipeline: {
     bootstrap: false,
+    autoInit: false,
     oldName: undefined,
     visibility: "public",
     description: "CICD pipeline script library",
@@ -535,6 +561,7 @@ export const REPOSITORIES = {
   },
   portfolio: {
     bootstrap: false,
+    autoInit: false,
     oldName: undefined,
     visibility: "public",
     description: "My portfolio site built in Next.js",
@@ -559,6 +586,7 @@ export const REPOSITORIES = {
   },
   "ramp-fe-challenge-solved": {
     bootstrap: false,
+    autoInit: false,
     oldName: undefined,
     visibility: "public",
     description: "Ramp Frontend Challenge (Solved)",
@@ -573,6 +601,7 @@ export const REPOSITORIES = {
   },
   "rift.lua": {
     bootstrap: false,
+    autoInit: false,
     oldName: undefined,
     visibility: "public",
     description: "lua client for rift-wm",
@@ -587,6 +616,7 @@ export const REPOSITORIES = {
   },
   sapling: {
     bootstrap: false,
+    autoInit: false,
     oldName: undefined,
     visibility: "public",
     description:
@@ -612,6 +642,7 @@ export const REPOSITORIES = {
   },
   "simple-bar": {
     bootstrap: false,
+    autoInit: false,
     oldName: undefined,
     visibility: "public",
     description:
@@ -627,6 +658,7 @@ export const REPOSITORIES = {
   },
   spotatui: {
     bootstrap: false,
+    autoInit: false,
     oldName: undefined,
     visibility: "public",
     description:
@@ -642,6 +674,7 @@ export const REPOSITORIES = {
   },
   "springboot-react-example": {
     bootstrap: false,
+    autoInit: false,
     oldName: undefined,
     visibility: "public",
     description: "Todo App built with SpringBoot and React",
@@ -656,6 +689,7 @@ export const REPOSITORIES = {
   },
   tahminator: {
     bootstrap: false,
+    autoInit: false,
     oldName: undefined,
     visibility: "public",
     description: undefined,
@@ -670,6 +704,7 @@ export const REPOSITORIES = {
   },
   templater: {
     bootstrap: false,
+    autoInit: false,
     oldName: undefined,
     visibility: "public",
     description: "0-dependency Python script to create & use templates",
@@ -684,6 +719,7 @@ export const REPOSITORIES = {
   },
   "todo-sq": {
     bootstrap: false,
+    autoInit: false,
     oldName: undefined,
     visibility: "public",
     description: "A Todo App Integrated with Discord built with Next.js",
@@ -698,6 +734,7 @@ export const REPOSITORIES = {
   },
   "type-fest": {
     bootstrap: false,
+    autoInit: false,
     oldName: undefined,
     visibility: "public",
     description: "A collection of essential TypeScript types",
@@ -712,6 +749,7 @@ export const REPOSITORIES = {
   },
   ui: {
     bootstrap: false,
+    autoInit: false,
     oldName: undefined,
     visibility: "public",
     description:
@@ -727,6 +765,7 @@ export const REPOSITORIES = {
   },
   "vitest-bug": {
     bootstrap: false,
+    autoInit: false,
     oldName: undefined,
     visibility: "public",
     description: "Vitest Reproducible bug with pnpm",
@@ -741,6 +780,7 @@ export const REPOSITORIES = {
   },
   wezterm: {
     bootstrap: false,
+    autoInit: false,
     oldName: undefined,
     visibility: "public",
     description: "Wezterm config",
@@ -755,6 +795,7 @@ export const REPOSITORIES = {
   },
   videre: {
     bootstrap: false,
+    autoInit: false,
     oldName: undefined,
     visibility: "public",
     description: undefined,
@@ -773,6 +814,7 @@ export const REPOSITORIES = {
   },
   fin: {
     bootstrap: false,
+    autoInit: false,
     oldName: undefined,
     visibility: "public",
     description: "Finance for the people",

@@ -56,13 +56,7 @@ export const githubRepositories: GithubRepositoryMap = Object.fromEntries(
         {
           name: actualRepositoryName,
           visibility: repositoryConfig.visibility,
-          autoInit:
-            (
-              "autoInit" in repositoryConfig &&
-              repositoryConfig.autoInit === true
-            ) ?
-              true
-            : undefined,
+          autoInit: repositoryConfig.autoInit || undefined,
           description: repositoryConfig.description,
           homepageUrl: repositoryConfig.homepageUrl,
           ...mergeWithConcatArrays(
