@@ -31,6 +31,8 @@ type RepositoryRulesetBypassActor = {
 type GithubRepository = {
   /** set to `true` when repository has not been seen by Pulumi yet. Set to `false` after Pulumi has successfully reconciled state __AFTER MERGING SAID CHANGE__. */
   bootstrap: boolean;
+  /** Initialize newly created repositories with an initial README commit. */
+  autoInit?: boolean;
   /** The actual GitHub repository name. Defaults to the config key when omitted. You should only use this when renaming a repository without having it being deleted. */
   oldName?: string;
   /** GitHub usernames invited to this repository. Personal repos only support write-level collaborators, so every listed user gets push access. */
