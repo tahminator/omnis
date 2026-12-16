@@ -214,6 +214,10 @@ export const RECORDS = {
         value: K8S_IP_ADDR,
       },
       {
+        name: "cal",
+        value: K8S_IP_ADDR,
+      },
+      {
         bootstrapId: "e09b8103abb35c26d7d78a107e337657",
         name: "go.demo",
         value: K8S_IP_ADDR,
