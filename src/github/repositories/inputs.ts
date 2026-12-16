@@ -864,7 +864,7 @@ export const REPOSITORIES = {
     monorepo: false,
     requireLinearHistory: true,
     requirePullRequest: true,
-    collaborators: [],
+    collaborators: ["az2924"],
     mainBranchProtectionBypass: [],
     repositorySettingOverrides: {
       allowRebaseMerge: false,
@@ -906,7 +906,7 @@ export const REPOSITORIES = {
     monorepo: false,
     requireLinearHistory: true,
     requirePullRequest: true,
-    collaborators: [],
+    collaborators: ["az2924"],
     mainBranchProtectionBypass: [],
     repositorySettingOverrides: {
       allowRebaseMerge: false,
