@@ -896,6 +896,48 @@ export const REPOSITORIES = {
       },
     },
   },
+  cal: {
+    bootstrap: false,
+    autoInit: true,
+    oldName: undefined,
+    visibility: "public",
+    description: "Calendar for the people",
+    homepageUrl: "cal.tahmid.io",
+    monorepo: false,
+    requireLinearHistory: true,
+    requirePullRequest: true,
+    collaborators: [],
+    mainBranchProtectionBypass: [],
+    repositorySettingOverrides: {
+      allowRebaseMerge: false,
+      allowSquashMerge: true,
+    },
+    mainBranchProtectionOverrides: {
+      pullRequest: {
+        requiredApprovingReviewCount: 0,
+      },
+      requiredStatusChecks: {
+        requiredChecks: [
+          {
+            context: "Backend tests",
+            integrationId: GITHUB_APP_ID.githubActions,
+          },
+          {
+            context: "Frontend tests",
+            integrationId: GITHUB_APP_ID.githubActions,
+          },
+          {
+            context: "Test database migrations",
+            integrationId: GITHUB_APP_ID.githubActions,
+          },
+          {
+            context: "Build staging image",
+            integrationId: GITHUB_APP_ID.githubActions,
+          },
+        ],
+      },
+    },
+  },
 } as const satisfies Record<RepositoryName, GithubRepository>;
 
 export type GithubRepositoryName = keyof typeof REPOSITORIES;
