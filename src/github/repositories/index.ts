@@ -56,6 +56,7 @@ export const githubRepositories: GithubRepositoryMap = Object.fromEntries(
           autoInit: repositoryConfig.autoInit || undefined,
           description: repositoryConfig.description,
           homepageUrl: repositoryConfig.homepageUrl,
+          archived: repositoryConfig.archived,
           ...mergeWithConcatArrays(
             DEFAULT_REPOSITORY_SETTINGS,
             repositoryConfig.repositorySettingOverrides,
