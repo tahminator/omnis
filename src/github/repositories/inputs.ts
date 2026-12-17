@@ -938,6 +938,36 @@ export const REPOSITORIES = {
       },
     },
   },
+  forthepeople: {
+    bootstrap: false,
+    autoInit: true,
+    oldName: undefined,
+    visibility: "public",
+    description: "forthepeople apps monorepo",
+    homepageUrl: undefined,
+    monorepo: true,
+    requireLinearHistory: true,
+    requirePullRequest: true,
+    collaborators: ["az2924", "manofshad"],
+    mainBranchProtectionBypass: [],
+    repositorySettingOverrides: {
+      allowRebaseMerge: false,
+      allowSquashMerge: true,
+    },
+    mainBranchProtectionOverrides: {
+      pullRequest: {
+        requiredApprovingReviewCount: 0,
+      },
+      requiredStatusChecks: {
+        requiredChecks: [
+          {
+            context: "CI result",
+            integrationId: GITHUB_APP_ID.githubActions,
+          },
+        ],
+      },
+    },
+  },
 } as const satisfies Record<RepositoryName, GithubRepository>;
 
 export type GithubRepositoryName = keyof typeof REPOSITORIES;
