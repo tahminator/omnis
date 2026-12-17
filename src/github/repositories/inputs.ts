@@ -31,6 +31,8 @@ type RepositoryRulesetBypassActor = {
 type GithubRepository = {
   /** set to `true` when repository has not been seen by Pulumi yet. Set to `false` after Pulumi has successfully reconciled state __AFTER MERGING SAID CHANGE__. */
   bootstrap: boolean;
+  /** if set to `true`, archives the repository on GitHub, making it read-only. */
+  archived: boolean;
   /** Initialize newly created repositories with an initial README commit. */
   autoInit: boolean;
   /** The actual GitHub repository name. Defaults to the config key when omitted. You should only use this when renaming a repository without having it being deleted. */
@@ -88,6 +90,7 @@ export const DEFAULT_MAIN_BRANCH_PROTECTIONS: RepositoryRulesetRules = {
 export const REPOSITORIES = {
   abclang: {
     bootstrap: false,
+    archived: false,
     autoInit: false,
     oldName: undefined,
     visibility: "public",
@@ -109,6 +112,7 @@ export const REPOSITORIES = {
   },
   aerospace: {
     bootstrap: false,
+    archived: false,
     autoInit: false,
     oldName: undefined,
     visibility: "public",
@@ -124,6 +128,7 @@ export const REPOSITORIES = {
   },
   borders: {
     bootstrap: false,
+    archived: false,
     autoInit: false,
     oldName: undefined,
     visibility: "public",
@@ -139,6 +144,7 @@ export const REPOSITORIES = {
   },
   "ccny-byte-hacks-2025": {
     bootstrap: false,
+    archived: false,
     autoInit: false,
     oldName: undefined,
     visibility: "public",
@@ -154,6 +160,7 @@ export const REPOSITORIES = {
   },
   codeforces: {
     bootstrap: false,
+    archived: false,
     autoInit: false,
     oldName: undefined,
     visibility: "public",
@@ -169,6 +176,7 @@ export const REPOSITORIES = {
   },
   "Coolify-TypeScript-SDK": {
     bootstrap: false,
+    archived: false,
     autoInit: false,
     oldName: undefined,
     visibility: "public",
@@ -185,6 +193,7 @@ export const REPOSITORIES = {
   },
   "csci-39548-final": {
     bootstrap: false,
+    archived: false,
     autoInit: false,
     oldName: undefined,
     visibility: "public",
@@ -200,6 +209,7 @@ export const REPOSITORIES = {
   },
   dotfiles: {
     bootstrap: false,
+    archived: false,
     autoInit: false,
     oldName: undefined,
     visibility: "public",
@@ -221,6 +231,7 @@ export const REPOSITORIES = {
   },
   dots: {
     bootstrap: false,
+    archived: false,
     autoInit: false,
     oldName: undefined,
     visibility: "public",
@@ -237,6 +248,7 @@ export const REPOSITORIES = {
   },
   ginny: {
     bootstrap: false,
+    archived: false,
     autoInit: false,
     oldName: undefined,
     visibility: "public",
@@ -252,6 +264,7 @@ export const REPOSITORIES = {
   },
   "go-example": {
     bootstrap: false,
+    archived: false,
     autoInit: false,
     oldName: undefined,
     visibility: "public",
@@ -267,6 +280,7 @@ export const REPOSITORIES = {
   },
   "go-live-example": {
     bootstrap: false,
+    archived: false,
     autoInit: false,
     oldName: undefined,
     visibility: "public",
@@ -282,6 +296,7 @@ export const REPOSITORIES = {
   },
   "hackrpi-project": {
     bootstrap: false,
+    archived: false,
     autoInit: false,
     oldName: undefined,
     visibility: "public",
@@ -297,6 +312,7 @@ export const REPOSITORIES = {
   },
   "healing-hand": {
     bootstrap: false,
+    archived: false,
     autoInit: false,
     oldName: undefined,
     visibility: "public",
@@ -312,6 +328,7 @@ export const REPOSITORIES = {
   },
   hunterhacks2025: {
     bootstrap: false,
+    archived: false,
     autoInit: false,
     oldName: undefined,
     visibility: "public",
@@ -327,6 +344,7 @@ export const REPOSITORIES = {
   },
   "instalock-web": {
     bootstrap: false,
+    archived: false,
     autoInit: false,
     oldName: undefined,
     visibility: "public",
@@ -373,6 +391,7 @@ export const REPOSITORIES = {
   },
   "k8s-personal": {
     bootstrap: false,
+    archived: false,
     autoInit: false,
     oldName: undefined,
     visibility: "public",
@@ -394,6 +413,7 @@ export const REPOSITORIES = {
   },
   leetcode: {
     bootstrap: false,
+    archived: false,
     autoInit: false,
     oldName: undefined,
     visibility: "public",
@@ -415,6 +435,7 @@ export const REPOSITORIES = {
   },
   "none-ls.nvim": {
     bootstrap: false,
+    archived: false,
     autoInit: false,
     oldName: undefined,
     visibility: "public",
@@ -431,6 +452,7 @@ export const REPOSITORIES = {
   },
   nvim: {
     bootstrap: false,
+    archived: false,
     autoInit: false,
     oldName: undefined,
     visibility: "public",
@@ -446,6 +468,7 @@ export const REPOSITORIES = {
   },
   omnis: {
     bootstrap: false,
+    archived: false,
     autoInit: false,
     oldName: undefined,
     visibility: "public",
@@ -475,6 +498,7 @@ export const REPOSITORIES = {
   },
   "open-api": {
     bootstrap: false,
+    archived: false,
     autoInit: false,
     oldName: undefined,
     visibility: "public",
@@ -490,6 +514,7 @@ export const REPOSITORIES = {
   },
   "pantry-pal": {
     bootstrap: false,
+    archived: false,
     autoInit: false,
     oldName: undefined,
     visibility: "public",
@@ -505,6 +530,7 @@ export const REPOSITORIES = {
   },
   "pg-aws": {
     bootstrap: false,
+    archived: false,
     autoInit: false,
     oldName: undefined,
     visibility: "public",
@@ -520,6 +546,7 @@ export const REPOSITORIES = {
   },
   dockerfiles: {
     bootstrap: false,
+    archived: false,
     autoInit: false,
     oldName: undefined,
     visibility: "public",
@@ -535,6 +562,7 @@ export const REPOSITORIES = {
   },
   pipeline: {
     bootstrap: false,
+    archived: false,
     autoInit: false,
     oldName: undefined,
     visibility: "public",
@@ -561,6 +589,7 @@ export const REPOSITORIES = {
   },
   portfolio: {
     bootstrap: false,
+    archived: false,
     autoInit: false,
     oldName: undefined,
     visibility: "public",
@@ -586,6 +615,7 @@ export const REPOSITORIES = {
   },
   "ramp-fe-challenge-solved": {
     bootstrap: false,
+    archived: false,
     autoInit: false,
     oldName: undefined,
     visibility: "public",
@@ -601,6 +631,7 @@ export const REPOSITORIES = {
   },
   "rift.lua": {
     bootstrap: false,
+    archived: false,
     autoInit: false,
     oldName: undefined,
     visibility: "public",
@@ -616,6 +647,7 @@ export const REPOSITORIES = {
   },
   sapling: {
     bootstrap: false,
+    archived: false,
     autoInit: false,
     oldName: undefined,
     visibility: "public",
@@ -642,6 +674,7 @@ export const REPOSITORIES = {
   },
   "simple-bar": {
     bootstrap: false,
+    archived: false,
     autoInit: false,
     oldName: undefined,
     visibility: "public",
@@ -658,6 +691,7 @@ export const REPOSITORIES = {
   },
   spotatui: {
     bootstrap: false,
+    archived: false,
     autoInit: false,
     oldName: undefined,
     visibility: "public",
@@ -674,6 +708,7 @@ export const REPOSITORIES = {
   },
   "springboot-react-example": {
     bootstrap: false,
+    archived: false,
     autoInit: false,
     oldName: undefined,
     visibility: "public",
@@ -689,6 +724,7 @@ export const REPOSITORIES = {
   },
   tahminator: {
     bootstrap: false,
+    archived: false,
     autoInit: false,
     oldName: undefined,
     visibility: "public",
@@ -704,6 +740,7 @@ export const REPOSITORIES = {
   },
   templater: {
     bootstrap: false,
+    archived: false,
     autoInit: false,
     oldName: undefined,
     visibility: "public",
@@ -719,6 +756,7 @@ export const REPOSITORIES = {
   },
   "todo-sq": {
     bootstrap: false,
+    archived: false,
     autoInit: false,
     oldName: undefined,
     visibility: "public",
@@ -734,6 +772,7 @@ export const REPOSITORIES = {
   },
   "type-fest": {
     bootstrap: false,
+    archived: false,
     autoInit: false,
     oldName: undefined,
     visibility: "public",
@@ -749,6 +788,7 @@ export const REPOSITORIES = {
   },
   ui: {
     bootstrap: false,
+    archived: false,
     autoInit: false,
     oldName: undefined,
     visibility: "public",
@@ -765,6 +805,7 @@ export const REPOSITORIES = {
   },
   "vitest-bug": {
     bootstrap: false,
+    archived: false,
     autoInit: false,
     oldName: undefined,
     visibility: "public",
@@ -780,6 +821,7 @@ export const REPOSITORIES = {
   },
   wezterm: {
     bootstrap: false,
+    archived: false,
     autoInit: false,
     oldName: undefined,
     visibility: "public",
@@ -795,6 +837,7 @@ export const REPOSITORIES = {
   },
   videre: {
     bootstrap: false,
+    archived: false,
     autoInit: false,
     oldName: undefined,
     visibility: "public",
@@ -814,6 +857,7 @@ export const REPOSITORIES = {
   },
   fin: {
     bootstrap: false,
+    archived: true,
     autoInit: false,
     oldName: undefined,
     visibility: "public",
@@ -856,6 +900,7 @@ export const REPOSITORIES = {
   },
   eml: {
     bootstrap: false,
+    archived: true,
     autoInit: true,
     oldName: undefined,
     visibility: "public",
@@ -898,6 +943,7 @@ export const REPOSITORIES = {
   },
   cal: {
     bootstrap: false,
+    archived: true,
     autoInit: true,
     oldName: undefined,
     visibility: "public",
@@ -940,6 +986,7 @@ export const REPOSITORIES = {
   },
   forthepeople: {
     bootstrap: false,
+    archived: false,
     autoInit: true,
     oldName: undefined,
     visibility: "public",
