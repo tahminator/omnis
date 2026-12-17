@@ -42,9 +42,6 @@ const getRepositoryCollaboratorResourceName = (
 const getDefaultBranchRulesetResourceName = (repositoryName: string) =>
   `${GITHUB_OWNER}-repository-${repositoryName}-default-branch-ruleset`;
 
-const getAllOtherBranchRulesetResourceName = (repositoryName: string) =>
-  `${GITHUB_OWNER}-repository-${repositoryName}-all-other-branch-ruleset`;
-
 export const githubRepositories: GithubRepositoryMap = Object.fromEntries(
   Object.entries(REPOSITORIES).map(([repositoryName, repositoryConfig]) => {
     const actualRepositoryName = repositoryConfig.oldName ?? repositoryName;
@@ -139,72 +136,38 @@ export const githubRepositoryDefaultBranchRulesets = Object.entries(
     return protections;
   })();
 
-  return [
-    new github.RepositoryRuleset(
-      getDefaultBranchRulesetResourceName(repositoryName),
-      {
-        name: "default-branch",
-        enforcement: "active",
-        target: "branch",
-        bypassActors: resolveBypassActors(
-          repositoryConfig.mainBranchProtectionBypass,
-        ),
-        repository: repository.name,
-        conditions: {
-          refName: {
-            includes: ["~DEFAULT_BRANCH"],
-            excludes: [],
-          },
-        },
-        rules: {
-          ...branchProtections,
+  return new github.RepositoryRuleset(
+    getDefaultBranchRulesetResourceName(repositoryName),
+    {
+      name: "default-branch",
+      enforcement: "active",
+      target: "branch",
+      bypassActors: resolveBypassActors(
+        repositoryConfig.mainBranchProtectionBypass,
+      ),
+      repository: repository.name,
+      conditions: {
+        refName: {
+          includes: ["~DEFAULT_BRANCH"],
+          excludes: [],
         },
       },
-      {
-        provider,
-        aliases:
-          repositoryConfig.oldName ?
-            [
-              {
-                name: getDefaultBranchRulesetResourceName(
-                  repositoryConfig.oldName,
-                ),
-              },
-            ]
-          : undefined,
+      rules: {
+        ...branchProtections,
       },
-    ),
-    new github.RepositoryRuleset(
-      getAllOtherBranchRulesetResourceName(repositoryName),
-      {
-        name: "all-other-branch",
-        enforcement: "active",
-        target: "branch",
-        bypassActors: [OWNER_BYPASS_ACTOR],
-        repository: repository.name,
-        conditions: {
-          refName: {
-            includes: ["~ALL"],
-            excludes: ["~DEFAULT_BRANCH"],
-          },
-        },
-        rules: {
-          requiredLinearHistory: requireLinearHistory,
-        },
-      },
-      {
-        provider,
-        aliases:
-          repositoryConfig.oldName ?
-            [
-              {
-                name: getAllOtherBranchRulesetResourceName(
-                  repositoryConfig.oldName,
-                ),
-              },
-            ]
-          : undefined,
-      },
-    ),
-  ];
+    },
+    {
+      provider,
+      aliases:
+        repositoryConfig.oldName ?
+          [
+            {
+              name: getDefaultBranchRulesetResourceName(
+                repositoryConfig.oldName,
+              ),
+            },
+          ]
+        : undefined,
+    },
+  );
 });
