@@ -63,6 +63,7 @@ jobs:
           GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
           INSTALL_SOPS: true
           INSTALL_PULUMI: true
+          TAILSCALE_AUTHKEY: ${{ secrets.TAILSCALE_AUTHKEY }}
 
       - name: Cache Bun dependencies
         uses: actions/cache@v5
