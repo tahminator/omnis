@@ -26,7 +26,7 @@ export const ROLES = [
     connectionLimit: -1,
     createDatabase: true,
     createRole: true,
-    bootstrap: true,
+    bootstrap: false,
   },
 ] as const satisfies PgRoleArgs[];
 

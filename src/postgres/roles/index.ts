@@ -19,7 +19,6 @@ export const pgRolesMap = Object.fromEntries(
       {
         provider,
         import: role.bootstrap ? role.name : undefined,
-        protect: role.bootstrap,
       },
     ),
   ]),
