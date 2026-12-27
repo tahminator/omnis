@@ -21,9 +21,6 @@ jobs:
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v7
-        with:
-          # the previous tag is needed to detect changed Postgres passwords
-          fetch-depth: 0
 
       - name: Setup pipeline
         uses: ./.github/composite/setup

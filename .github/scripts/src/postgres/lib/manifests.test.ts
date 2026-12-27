@@ -21,8 +21,9 @@ const manifest = {
   namespace: "production",
 };
 
-function fakeSops() {
+function fakeSops(current?: string) {
   return {
+    get: mock(async (_args: unknown) => current),
     set: mock(async (_args: unknown) => {}),
     encryptToFile: mock(async (_args: unknown) => {}),
   };
@@ -53,6 +54,25 @@ test("an existing secrets file gets POSTGRES_PASSWORD set in place", async () =>
       },
     ],
   ]);
+  expect(sops.encryptToFile).not.toHaveBeenCalled();
+});
+
+test("an existing secrets file that already holds the password is left alone", async () => {
+  await Bun.write(
+    path.join(manifestsDir, manifest.directory, "secrets.yaml"),
+    "x",
+  );
+  const sops = fakeSops("pw");
+
+  expect(
+    await writePasswordToManifest({
+      manifestsDir,
+      manifest,
+      password: "pw",
+      sops,
+    }),
+  ).toBeNull();
+  expect(sops.set).not.toHaveBeenCalled();
   expect(sops.encryptToFile).not.toHaveBeenCalled();
 });
 
