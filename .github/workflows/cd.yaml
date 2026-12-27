@@ -72,6 +72,11 @@ jobs:
           TOKEN: ${{ steps.manifestsApp.outputs.token }}
           APP_SLUG: ${{ steps.manifestsApp.outputs.app-slug }}
 
+      # creating a sops file encrypts its data key for every recipient, so CI needs their public keys
+      - name: Import sops recipient public keys
+        shell: bash
+        run: gpg --batch --import .github/keys/*.asc
+
       - name: Sync Postgres passwords to k8s-personal
         shell: bash
         env:
