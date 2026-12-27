@@ -8,7 +8,10 @@ import {
   type GithubRepositoryName,
   REPOSITORIES,
 } from "@/github/repositories/inputs";
-import { repositoryActionsSecretValues } from "@/github/repositories/secrets";
+import {
+  getRepositoryActionsSecretResourceName,
+  repositoryActionsSecretValues,
+} from "@/github/repositories/secrets";
 import { sharedSecrets } from "@/github/repositories/secrets/all";
 import { type PgRoleArgs, ROLES } from "@/postgres/roles/inputs";
 
@@ -67,7 +70,20 @@ export const pgRoleCiSecrets = ROLES.flatMap((role: PgRoleArgs) => {
           new github.ActionsSecret(
             `${GITHUB_OWNER}-repository-${repository}-pg-role-${role.name}-actions-secret-${secretName}`,
             { repository, secretName, value },
-            { provider, dependsOn: [githubRepositories[repository]] },
+            {
+              provider,
+              dependsOn: [githubRepositories[repository]],
+              // takes over a secret moved here from the repository's secrets file instead of
+              // creating it again and then deleting it with the file's old resource
+              aliases: [
+                {
+                  name: getRepositoryActionsSecretResourceName(
+                    repository,
+                    secretName,
+                  ),
+                },
+              ],
+            },
           ),
         ];
       },

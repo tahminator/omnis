@@ -19,7 +19,7 @@ const envClient = EnvClient.create(EnvClientStrategy.SOPS, {
   skipMasking: true,
 });
 
-const getRepositoryActionsSecretResourceName = (
+export const getRepositoryActionsSecretResourceName = (
   repositoryName: string,
   secretName: string,
 ) =>
