@@ -37,7 +37,7 @@ test("pgRolePasswordKey follows the PG_ROLE_<role> convention", () => {
 
 test("every role manifest targets its own secrets file", () => {
   const directories = PG_ROLES.flatMap((r) =>
-    r.manifest ? [r.manifest.directory] : [],
+    (r.manifests ?? []).map(({ directory }) => directory),
   );
 
   expect(new Set(directories).size).toBe(directories.length);
@@ -47,9 +47,9 @@ test("every role manifest targets its own secrets file", () => {
 });
 
 test("every role manifest uses a valid Kubernetes object name", () => {
-  for (const { manifest } of PG_ROLES) {
-    if (manifest) {
-      expect(manifest.secretName).toMatch(/^[a-z0-9]([-a-z0-9]*[a-z0-9])?$/);
+  for (const { manifests = [] } of PG_ROLES) {
+    for (const { secretName } of manifests) {
+      expect(secretName).toMatch(/^[a-z0-9]([-a-z0-9]*[a-z0-9])?$/);
     }
   }
 });
