@@ -79,6 +79,9 @@ export const ROLES = [
     login: true,
     connectionLimit: -1,
     bootstrap: false,
+    ciSecrets: [
+      { repository: "forthepeople", prefix: "PRODUCTION_MIGRATION_DATABASE" },
+    ],
     manifests: (["cal", "eml", "fin", "skl-creds"] as const).map((app) => ({
       directory: `base/production/${app}`,
       secretName: `${app}-production-secrets`,

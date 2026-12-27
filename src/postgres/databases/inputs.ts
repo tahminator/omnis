@@ -18,9 +18,9 @@ type PgDatabase = {
 };
 
 export const DATABASES = {
-  cal: { connectionLimit: -1, owner: "postgres", bootstrap: false },
-  eml: { connectionLimit: -1, owner: "postgres", bootstrap: false },
-  fin: { connectionLimit: -1, owner: "postgres", bootstrap: false },
+  cal: { connectionLimit: -1, owner: "forthepeople-sa", bootstrap: false },
+  eml: { connectionLimit: -1, owner: "forthepeople-sa", bootstrap: false },
+  fin: { connectionLimit: -1, owner: "forthepeople-sa", bootstrap: false },
   "go-example": { connectionLimit: -1, owner: "postgres", bootstrap: false },
   grafana: { connectionLimit: -1, owner: "grafana", bootstrap: false },
   immich: { connectionLimit: -1, owner: "postgres", bootstrap: false },
