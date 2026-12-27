@@ -24,12 +24,15 @@ inputs:
     description: "Would you like to install SOPS? Defaults to false"
     required: false
     default: "false"
+  TAILSCALE_AUTHKEY:
+    description: "Tailscale auth key; joins the tailnet when set."
+    required: false
 
 runs:
   using: "composite"
   steps:
     - name: Setup
-      uses: tahminator/pipeline/actions/setup@1.0.67
+      uses: tahminator/pipeline/actions/setup@f2a98b06de1facbf5cb31e0d6588d683cdfb53fa # 1.1.0
       with:
         GITHUB_TOKEN: ${{ inputs.GITHUB_TOKEN }}
         GPG_PASSPHRASE: ${{ inputs.GPG_PASSPHRASE }}
@@ -37,6 +40,7 @@ runs:
         INSTALL_PULUMI: ${{ inputs.INSTALL_PULUMI }}
         INSTALL_JUST: ${{ inputs.INSTALL_JUST }}
         INSTALL_SOPS: ${{ inputs.INSTALL_SOPS }}
+        TAILSCALE_AUTHKEY: ${{ inputs.TAILSCALE_AUTHKEY }}
 
     - name: Test CI scripts
       shell: bash

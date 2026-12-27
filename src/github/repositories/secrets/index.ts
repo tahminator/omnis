@@ -30,35 +30,41 @@ const isRepositoryName = (name: string): name is GithubRepositoryName =>
 
 const secretFiles = readdirSync(SECRETS_DIR).filter((f) => f.endsWith(".yaml"));
 
-export const githubRepositoryActionsSecrets = (
-  await Promise.all(
-    secretFiles.map(async (filename) => {
-      const repositoryName = basename(filename, ".yaml");
-      if (!isRepositoryName(repositoryName)) {
-        throw new Error(
-          `src/github/repositories/secrets/${filename} does not match any repository in REPOSITORIES.`,
-        );
-      }
+const readSecretFiles = async () => {
+  const results: [string, Record<string, string>][] = [];
+  // gpg-agent intermittently fails concurrent decrypts, so files are read one at a time.
+  for (const filename of secretFiles) {
+    results.push([
+      filename,
+      await envClient.readFromEnv(filename, { baseDir: SECRETS_DIR }),
+    ]);
+  }
+  return results;
+};
 
-      const secrets = await envClient.readFromEnv(filename, {
-        baseDir: SECRETS_DIR,
-      });
-
-      return Object.entries(secrets).map(
-        ([secretName, value]) =>
-          new github.ActionsSecret(
-            getRepositoryActionsSecretResourceName(repositoryName, secretName),
-            {
-              repository: repositoryName,
-              secretName,
-              value,
-            },
-            {
-              provider,
-              dependsOn: [githubRepositories[repositoryName]],
-            },
-          ),
+export const githubRepositoryActionsSecrets = (await readSecretFiles())
+  .map(([filename, secrets]) => {
+    const repositoryName = basename(filename, ".yaml");
+    if (!isRepositoryName(repositoryName)) {
+      throw new Error(
+        `src/github/repositories/secrets/${filename} does not match any repository in REPOSITORIES.`,
       );
-    }),
-  )
-).flat();
+    }
+
+    return Object.entries(secrets).map(
+      ([secretName, value]) =>
+        new github.ActionsSecret(
+          getRepositoryActionsSecretResourceName(repositoryName, secretName),
+          {
+            repository: repositoryName,
+            secretName,
+            value,
+          },
+          {
+            provider,
+            dependsOn: [githubRepositories[repositoryName]],
+          },
+        ),
+    );
+  })
+  .flat();
