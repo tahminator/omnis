@@ -45,12 +45,12 @@ const readSecretFiles = async () => {
 const secretFileContents = await readSecretFiles();
 
 /**
- * Actions secret names each repository gets from its `secrets/<repository>.yaml` file.
+ * Actions secrets each repository gets from its `secrets/<repository>.yaml` file.
  */
-export const repositoryActionsSecretNames = new Map(
+export const repositoryActionsSecretValues = new Map(
   secretFileContents.map(([filename, secrets]) => [
     basename(filename, ".yaml"),
-    new Set(Object.keys(secrets)),
+    secrets,
   ]),
 );
 
