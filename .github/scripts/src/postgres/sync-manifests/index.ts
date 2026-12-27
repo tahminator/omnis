@@ -40,23 +40,25 @@ await main(async () => {
 
   const files: string[] = [];
   for (const name of roles) {
-    const { manifest } = findLoginRole(name);
-    if (!manifest) {
+    const { manifests = [] } = findLoginRole(name);
+    if (manifests.length === 0) {
       console.warn(
-        `Postgres role ${name} has no manifest configured; its password was not written anywhere.`,
+        `Postgres role ${name} has no manifests configured; its password was not written anywhere.`,
       );
       continue;
     }
 
-    const { file, created } = await writePasswordToManifest({
-      manifestsDir,
-      manifest,
-      password: Utils.required(secrets[pgRolePasswordKey(name)]),
-    });
-    files.push(file);
-    console.log(
-      `${created ? "Created" : "Updated"} ${file} with the password for ${name}.`,
-    );
+    for (const manifest of manifests) {
+      const { file, created } = await writePasswordToManifest({
+        manifestsDir,
+        manifest,
+        password: Utils.required(secrets[pgRolePasswordKey(name)]),
+      });
+      files.push(file);
+      console.log(
+        `${created ? "Created" : "Updated"} ${file} with the password for ${name}.`,
+      );
+    }
   }
 
   const git = GitClient.create({ cwd: manifestsDir });

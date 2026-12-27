@@ -43,7 +43,7 @@ export type PgRoleArgs = {
   /**
    * Where CD writes the role's password as `POSTGRES_PASSWORD` once it is created or rotated.
    */
-  manifest?: PgRoleManifest;
+  manifests?: PgRoleManifest[];
   /**
    * Repositories that get the role's connection credentials as Actions secrets, updated whenever
    * the password is created or rotated.
@@ -59,11 +59,25 @@ export const ROLES = [
     createDatabase: true,
     createRole: true,
     bootstrap: false,
-    manifest: {
-      directory: "base/infrastructure/grafana-prometheus",
-      secretName: "grafana-secrets",
-      namespace: "infrastructure",
-    },
+    manifests: [
+      {
+        directory: "base/infrastructure/grafana-prometheus",
+        secretName: "grafana-secrets",
+        namespace: "infrastructure",
+      },
+    ],
+  },
+  {
+    // owns every forthepeople app database
+    name: "forthepeople-sa",
+    login: true,
+    connectionLimit: -1,
+    bootstrap: false,
+    manifests: (["cal", "eml", "fin", "skl-creds"] as const).map((app) => ({
+      directory: `base/production/${app}`,
+      secretName: `${app}-production-secrets`,
+      namespace: "production",
+    })),
   },
 ] as const satisfies PgRoleArgs[];
 
