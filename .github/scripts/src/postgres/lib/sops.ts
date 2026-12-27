@@ -21,6 +21,33 @@ export async function sopsSet({
 }
 
 /**
+ * Decrypts the string at `index` of an encrypted file, or `undefined` when the file has no such key.
+ */
+export async function sopsGet({
+  file,
+  index,
+  cwd,
+}: {
+  file: string;
+  index: string;
+  cwd?: string;
+}): Promise<string | undefined> {
+  const result = await $`sops decrypt --extract ${index} ${file}`
+    .cwd(cwd ?? process.cwd())
+    .quiet()
+    .nothrow();
+  if (result.exitCode === 0) {
+    return result.stdout.toString();
+  }
+  if (result.stderr.toString().includes("not found")) {
+    return undefined;
+  }
+  throw new Error(
+    `sops could not read ${index} from ${file}: ${result.stderr.toString()}`,
+  );
+}
+
+/**
  * Encrypts `content` into `file` using the `.sops.yaml` creation rules found from `cwd`, without
  * writing the plaintext to disk.
  */
@@ -33,8 +60,10 @@ export async function sopsEncryptToFile({
   content: string;
   cwd?: string;
 }) {
+  // sops reads stdin itself when no file is given; opening /dev/stdin fails on Linux when Bun
+  // hands it a socket
   const encrypted =
-    await $`sops encrypt --filename-override ${file} /dev/stdin < ${new Response(content)}`
+    await $`sops encrypt --filename-override ${file} --input-type yaml --output-type yaml < ${new Response(content)}`
       .cwd(cwd ?? process.cwd())
       .quiet()
       .text();
