@@ -21,9 +21,10 @@ export async function sopsSet({
 }
 
 /**
- * Decrypts the string at `index` of an encrypted file, or `undefined` when the file has no such key.
+ * Decrypts the value at `index` of an encrypted file as JSON, or `undefined` when the file has no
+ * such key.
  */
-export async function sopsGet({
+export async function sopsDecryptJson({
   file,
   index,
   cwd,
@@ -31,13 +32,14 @@ export async function sopsGet({
   file: string;
   index: string;
   cwd?: string;
-}): Promise<string | undefined> {
-  const result = await $`sops decrypt --extract ${index} ${file}`
-    .cwd(cwd ?? process.cwd())
-    .quiet()
-    .nothrow();
+}): Promise<unknown> {
+  const result =
+    await $`sops decrypt --extract ${index} --output-type json ${file}`
+      .cwd(cwd ?? process.cwd())
+      .quiet()
+      .nothrow();
   if (result.exitCode === 0) {
-    return result.stdout.toString();
+    return JSON.parse(result.stdout.toString());
   }
   if (result.stderr.toString().includes("not found")) {
     return undefined;

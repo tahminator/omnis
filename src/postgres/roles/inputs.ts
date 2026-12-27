@@ -11,6 +11,10 @@ export type PgRoleManifest = {
    * `metadata.namespace` of the Secret, used when `secrets.yaml` has to be created.
    */
   namespace?: string;
+  /**
+   * Database the app connects to, written as `POSTGRES_DATABASE`.
+   */
+  database: string;
 };
 
 export type PgRoleCiSecrets = {
@@ -41,7 +45,8 @@ export type PgRoleArgs = {
    */
   bootstrap: boolean;
   /**
-   * Where CD writes the role's password as `POSTGRES_PASSWORD` once it is created or rotated.
+   * Where CD writes the role's `POSTGRES_{HOST,PORT,DATABASE,USERNAME,PASSWORD}` once the password
+   * is created or rotated.
    */
   manifests?: PgRoleManifest[];
   /**
@@ -64,6 +69,7 @@ export const ROLES = [
         directory: "base/infrastructure/grafana-prometheus",
         secretName: "grafana-secrets",
         namespace: "infrastructure",
+        database: "grafana",
       },
     ],
   },
@@ -77,6 +83,7 @@ export const ROLES = [
       directory: `base/production/${app}`,
       secretName: `${app}-production-secrets`,
       namespace: "production",
+      database: app,
     })),
   },
 ] as const satisfies PgRoleArgs[];

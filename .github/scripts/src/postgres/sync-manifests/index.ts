@@ -4,7 +4,10 @@ import { hideBin } from "yargs/helpers";
 
 import { GITHUB_OWNER } from "@/const";
 import { main, readRootSecrets } from "@/lib/ci";
-import { writePasswordToManifest } from "@/postgres/lib/manifests";
+import {
+  connectionValues,
+  writeValuesToManifest,
+} from "@/postgres/lib/manifests";
 import { PG_ROLES, pgRolePasswordKey } from "@/postgres/lib/roles";
 
 const MANIFESTS_REPOSITORY = "k8s-personal";
@@ -35,23 +38,23 @@ await main(async () => {
     }
 
     for (const manifest of manifests) {
-      const result = await writePasswordToManifest({
+      const result = await writeValuesToManifest({
         manifestsDir,
         manifest,
-        password,
+        values: connectionValues(name, manifest, password),
       });
       if (result) {
         files.push(result.file);
         roles.add(name);
         console.log(
-          `${result.created ? "Created" : "Updated"} ${result.file} with the password for ${name}.`,
+          `${result.created ? "Created" : "Updated"} ${result.file} with ${result.keys.join(", ")} for ${name}.`,
         );
       }
     }
   }
 
   if (files.length === 0) {
-    console.log("Manifests already have the current Postgres passwords.");
+    console.log("Manifests already have the current Postgres credentials.");
     return;
   }
 
