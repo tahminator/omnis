@@ -37,7 +37,7 @@ export const DATABASES = {
   },
   ntfy: { connectionLimit: -1, owner: "postgres", bootstrap: false },
   seerr: { connectionLimit: -1, owner: "postgres", bootstrap: false },
-  "skl-creds": {
+  sklcreds: {
     connectionLimit: -1,
     owner: "forthepeople-sa",
     bootstrap: false,
