@@ -15,11 +15,9 @@ const getSharedActionsSecretResourceName = (
 ) =>
   `${GITHUB_OWNER}-repository-${repositoryName}-shared-actions-secret-${secretName}`;
 
-const sharedSecrets = await envClient.readFromEnv("secrets.yaml", {
+export const sharedSecrets = await envClient.readFromEnv("secrets.yaml", {
   baseDir: import.meta.dir,
 });
-
-export const sharedActionsSecretNames = new Set(Object.keys(sharedSecrets));
 
 /**
  * Personal accounts have no organization-wide Actions secrets, so each "shared"

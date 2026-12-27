@@ -8,8 +8,8 @@ import {
   type GithubRepositoryName,
   REPOSITORIES,
 } from "@/github/repositories/inputs";
-import { repositoryActionsSecretNames } from "@/github/repositories/secrets";
-import { sharedActionsSecretNames } from "@/github/repositories/secrets/all";
+import { repositoryActionsSecretValues } from "@/github/repositories/secrets";
+import { sharedSecrets } from "@/github/repositories/secrets/all";
 import { type PgRoleArgs, ROLES } from "@/postgres/roles/inputs";
 
 const SECRET_PREFIX = /^[A-Z][A-Z0-9_]*$/;
@@ -27,7 +27,8 @@ const connectionSecrets = (role: PgRoleArgs, password: string) => ({
 /**
  * Publishes each login role's connection credentials as `<prefix>_{HOST,PORT,USERNAME,PASSWORD}`
  * Actions secrets on the repositories listed in its `ciSecrets`. Roles without a password in
- * `secrets.yaml` publish nothing.
+ * `secrets.yaml` publish nothing. A secret a secrets file already sets to the same value is left to
+ * that file; a different value fails, since both would fight over the same secret.
  */
 export const pgRoleCiSecrets = ROLES.flatMap((role: PgRoleArgs) => {
   const password = env.postgres.rolePassword(role.name);
@@ -47,23 +48,28 @@ export const pgRoleCiSecrets = ROLES.flatMap((role: PgRoleArgs) => {
       );
     }
 
-    return Object.entries(connectionSecrets(role, password)).map(
+    return Object.entries(connectionSecrets(role, password)).flatMap(
       ([suffix, value]) => {
         const secretName = `${prefix}_${suffix}`;
-        if (
-          repositoryActionsSecretNames.get(repository)?.has(secretName) ||
-          sharedActionsSecretNames.has(secretName)
-        ) {
+        const existing =
+          repositoryActionsSecretValues.get(repository)?.[secretName] ??
+          sharedSecrets[secretName];
+        if (existing === value) {
+          return [];
+        }
+        if (existing !== undefined) {
           throw new Error(
-            `${secretName} for Postgres role ${role.name} is already set by a secrets file for ${repository}; remove it there first.`,
+            `${secretName} for Postgres role ${role.name} is already set to a different value by a secrets file for ${repository}; remove it there first.`,
           );
         }
 
-        return new github.ActionsSecret(
-          `${GITHUB_OWNER}-repository-${repository}-pg-role-${role.name}-actions-secret-${secretName}`,
-          { repository, secretName, value },
-          { provider, dependsOn: [githubRepositories[repository]] },
-        );
+        return [
+          new github.ActionsSecret(
+            `${GITHUB_OWNER}-repository-${repository}-pg-role-${role.name}-actions-secret-${secretName}`,
+            { repository, secretName, value },
+            { provider, dependsOn: [githubRepositories[repository]] },
+          ),
+        ];
       },
     );
   });
