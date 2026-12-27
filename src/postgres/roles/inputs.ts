@@ -13,6 +13,18 @@ export type PgRoleManifest = {
   namespace?: string;
 };
 
+export type PgRoleCiSecrets = {
+  /**
+   * Repository in REPOSITORIES whose GitHub Actions secrets receive the credentials.
+   */
+  repository: string;
+  /**
+   * Secrets are named `<prefix>_HOST`, `_PORT`, `_USERNAME` and `_PASSWORD`, so one repository can
+   * hold credentials for several roles, e.g. `CAL_DATABASE` and `EML_DATABASE`.
+   */
+  prefix: string;
+};
+
 export type PgRoleArgs = {
   name: string;
   /**
@@ -32,6 +44,11 @@ export type PgRoleArgs = {
    * Where CD writes the role's password as `POSTGRES_PASSWORD` once it is created or rotated.
    */
   manifest?: PgRoleManifest;
+  /**
+   * Repositories that get the role's connection credentials as Actions secrets, updated whenever
+   * the password is created or rotated.
+   */
+  ciSecrets?: PgRoleCiSecrets[];
 };
 
 export const ROLES = [

@@ -42,7 +42,19 @@ const readSecretFiles = async () => {
   return results;
 };
 
-export const githubRepositoryActionsSecrets = (await readSecretFiles())
+const secretFileContents = await readSecretFiles();
+
+/**
+ * Actions secret names each repository gets from its `secrets/<repository>.yaml` file.
+ */
+export const repositoryActionsSecretNames = new Map(
+  secretFileContents.map(([filename, secrets]) => [
+    basename(filename, ".yaml"),
+    new Set(Object.keys(secrets)),
+  ]),
+);
+
+export const githubRepositoryActionsSecrets = secretFileContents
   .map(([filename, secrets]) => {
     const repositoryName = basename(filename, ".yaml");
     if (!isRepositoryName(repositoryName)) {
