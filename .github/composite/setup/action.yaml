@@ -42,6 +42,6 @@ runs:
         INSTALL_SOPS: ${{ inputs.INSTALL_SOPS }}
         TAILSCALE_AUTHKEY: ${{ inputs.TAILSCALE_AUTHKEY }}
 
-    - name: Test CI scripts
+    - name: Tests
       shell: bash
       run: bun run --cwd .github/scripts test

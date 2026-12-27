@@ -21,6 +21,9 @@ jobs:
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v7
+        with:
+          # the previous tag is needed to detect changed Postgres passwords
+          fetch-depth: 0
 
       - name: Setup pipeline
         uses: ./.github/composite/setup
@@ -50,3 +53,35 @@ jobs:
       - name: Run Pulumi Up
         shell: bash
         run: bun run .github/scripts/src/pulumi/up
+
+      - name: Create k8s-personal token
+        id: manifestsApp
+        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+        with:
+          app-id: ${{ secrets._GITHUB_APP_APP_ID }}
+          private-key: ${{ secrets._GITHUB_APP_PEM_CONTENT }}
+          repositories: k8s-personal
+
+      - name: Checkout k8s-personal
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ github.repository_owner }}/k8s-personal
+          path: k8s-personal
+          token: ${{ steps.manifestsApp.outputs.token }}
+
+      - name: Commit as the GitHub App
+        uses: ./.github/composite/app-git-identity
+        with:
+          TOKEN: ${{ steps.manifestsApp.outputs.token }}
+          APP_SLUG: ${{ steps.manifestsApp.outputs.app-slug }}
+
+      - name: Sync Postgres passwords to k8s-personal
+        shell: bash
+        env:
+          _GITHUB_APP_APP_ID: ${{ secrets._GITHUB_APP_APP_ID }}
+          _GITHUB_APP_INSTALLATION_ID: ${{ secrets._GITHUB_APP_INSTALLATION_ID }}
+          _GITHUB_APP_PEM_CONTENT: ${{ secrets._GITHUB_APP_PEM_CONTENT }}
+        run: |
+          bun run .github/scripts/src/postgres/sync-manifests \
+            --tag "$GITHUB_REF_NAME" \
+            --manifestsDir k8s-personal
