@@ -75,7 +75,7 @@ jobs:
       # creating a sops file encrypts its data key for every recipient, so CI needs their public keys
       - name: Import sops recipient public keys
         shell: bash
-        run: gpg --batch --import .github/keys/*.asc
+        run: bun run .github/scripts/src/sops/import-keys --sopsConfig k8s-personal/.sops.yaml
 
       - name: Sync Postgres passwords to k8s-personal
         shell: bash
