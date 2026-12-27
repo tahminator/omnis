@@ -19,7 +19,7 @@ export type PgRoleCiSecrets = {
    */
   repository: string;
   /**
-   * Secrets are named `<prefix>_HOST`, `_PORT`, `_USERNAME` and `_PASSWORD`, so one repository can
+   * Secrets are named `<prefix>_USERNAME` and `<prefix>_PASSWORD`, so one repository can
    * hold credentials for several roles, e.g. `CAL_DATABASE` and `EML_DATABASE`.
    */
   prefix: string;
