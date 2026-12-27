@@ -1,0 +1,55 @@
+import { expect, test } from "bun:test";
+
+import type { PgRoleArgs } from "../../../../../src/postgres/roles/inputs";
+
+import {
+  findLoginRole,
+  PG_ROLES,
+  pgRolePasswordKey,
+  rolesMissingPasswords,
+} from "./roles";
+
+const roles: PgRoleArgs[] = [
+  { name: "app", login: true, connectionLimit: 1, bootstrap: false },
+  { name: "group", login: false, connectionLimit: 1, bootstrap: false },
+];
+
+test("findLoginRole rejects unknown and non-login roles", () => {
+  expect(findLoginRole("app", roles).name).toBe("app");
+  expect(() => findLoginRole("missing", roles)).toThrow(
+    /Unknown Postgres role/,
+  );
+  expect(() => findLoginRole("group", roles)).toThrow(/cannot log in/);
+});
+
+test("rolesMissingPasswords skips roles that already have a password or cannot log in", () => {
+  expect(rolesMissingPasswords(["app", "group", "unknown"], {}, roles)).toEqual(
+    ["app"],
+  );
+  expect(
+    rolesMissingPasswords(["app"], { [pgRolePasswordKey("app")]: "x" }, roles),
+  ).toEqual([]);
+});
+
+test("pgRolePasswordKey follows the PG_ROLE_<role> convention", () => {
+  expect(pgRolePasswordKey("cal-app")).toBe("PG_ROLE_cal-app");
+});
+
+test("every role manifest targets its own secrets file", () => {
+  const directories = PG_ROLES.flatMap((r) =>
+    r.manifest ? [r.manifest.directory] : [],
+  );
+
+  expect(new Set(directories).size).toBe(directories.length);
+  for (const directory of directories) {
+    expect(directory).toMatch(/^base\/[a-z0-9-]+\/[a-z0-9-]+$/);
+  }
+});
+
+test("every role manifest uses a valid Kubernetes object name", () => {
+  for (const { manifest } of PG_ROLES) {
+    if (manifest) {
+      expect(manifest.secretName).toMatch(/^[a-z0-9]([-a-z0-9]*[a-z0-9])?$/);
+    }
+  }
+});

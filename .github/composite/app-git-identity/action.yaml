@@ -1,0 +1,23 @@
+name: GitHub App git identity
+description: Commits as the GitHub App's bot user.
+
+inputs:
+  TOKEN:
+    description: "Installation token of the GitHub App"
+    required: true
+  APP_SLUG:
+    description: "Slug of the GitHub App"
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Commit as the GitHub App
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.TOKEN }}
+        APP_SLUG: ${{ inputs.APP_SLUG }}
+      run: |
+        user_id="$(gh api "/users/${APP_SLUG}%5Bbot%5D" --jq .id)"
+        git config --global user.name "${APP_SLUG}[bot]"
+        git config --global user.email "${user_id}+${APP_SLUG}[bot]@users.noreply.github.com"

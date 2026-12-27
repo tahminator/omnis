@@ -4,7 +4,7 @@
   "description": "@tahminator/omnis CI Scripts",
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "test": "bun run typecheck && bun run prettier && bun run lint",
+    "test": "bun run typecheck && bun run prettier && bun run lint && bun test",
     "fix": "bun run eslint:fix && bun run prettier:fix",
     "lint": "bun run eslint",
     "eslint": "eslint .",
@@ -16,7 +16,7 @@
   "author": "Tahmid Ahmed",
   "license": "MIT",
   "dependencies": {
-    "@tahminator/pipeline": "^1.0.70",
+    "@tahminator/pipeline": "1.1.2-beta.gab0825fd",
     "lodash": "^4.18.1",
     "yargs": "^18.0.0"
   },

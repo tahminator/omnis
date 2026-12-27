@@ -1,3 +1,5 @@
+import { pgRolePasswordKey } from "@/postgres/roles/inputs";
+
 export function required(key: string): string {
   const value = process.env[key];
   if (!value) {
@@ -27,5 +29,6 @@ export const env = {
     port: Number(required("POSTGRES_PORT")),
     username: required("POSTGRES_USERNAME"),
     password: required("POSTGRES_PASSWORD"),
+    rolePassword: (role: string) => optional(pgRolePasswordKey(role)),
   },
 } as const;

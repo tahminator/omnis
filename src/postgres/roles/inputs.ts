@@ -1,9 +1,20 @@
+export type PgRoleManifest = {
+  /**
+   * Directory in tahminator/k8s-personal that holds the app's `secrets.yaml`.
+   */
+  directory: string;
+  /**
+   * `metadata.name` of the Secret, used when `secrets.yaml` has to be created.
+   */
+  secretName: string;
+  /**
+   * `metadata.namespace` of the Secret, used when `secrets.yaml` has to be created.
+   */
+  namespace?: string;
+};
+
 export type PgRoleArgs = {
   name: string;
-  /**
-   * Leave `undefined` to keep the role's existing password unmanaged.
-   */
-  password?: string;
   /**
    * Defines whether role is allowed to log in.  Roles without
    * this attribute are useful for managing database privileges, but are not users
@@ -17,6 +28,10 @@ export type PgRoleArgs = {
    * Adopt a role that already exists on the server instead of creating it.
    */
   bootstrap: boolean;
+  /**
+   * Where CD writes the role's password as `POSTGRES_PASSWORD` once it is created or rotated.
+   */
+  manifest?: PgRoleManifest;
 };
 
 export const ROLES = [
@@ -27,7 +42,18 @@ export const ROLES = [
     createDatabase: true,
     createRole: true,
     bootstrap: false,
+    manifest: {
+      directory: "base/infrastructure/grafana-prometheus",
+      secretName: "grafana-secrets",
+      namespace: "infrastructure",
+    },
   },
 ] as const satisfies PgRoleArgs[];
 
 export type PgRole = (typeof ROLES)[number]["name"];
+
+/**
+ * Key in the root `secrets.yaml` holding the role's password. A role without one keeps whatever
+ * password it already has.
+ */
+export const pgRolePasswordKey = (role: string) => `PG_ROLE_${role}`;

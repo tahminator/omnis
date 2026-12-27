@@ -1,5 +1,6 @@
 import * as pg from "@pulumi/postgresql";
 
+import { env } from "@/env";
 import { provider } from "@/postgres/provider";
 import { type PgRole, type PgRoleArgs, ROLES } from "@/postgres/roles/inputs";
 
@@ -10,7 +11,7 @@ export const pgRolesMap = Object.fromEntries(
       `pg-role-${role.name}`,
       {
         name: role.name,
-        password: role.password,
+        password: env.postgres.rolePassword(role.name),
         login: role.login,
         connectionLimit: role.connectionLimit,
         createDatabase: role.createDatabase,
