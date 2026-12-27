@@ -21,7 +21,7 @@ export const pgDatabasesMap = Object.fromEntries(
       {
         provider,
         import: databaseConfig.bootstrap ? databaseName : undefined,
-        protect: databaseConfig.bootstrap,
+        protect: true,
       },
     ),
   ]),

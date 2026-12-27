@@ -18,28 +18,28 @@ type PgDatabase = {
 };
 
 export const DATABASES = {
-  cal: { connectionLimit: -1, owner: "postgres", bootstrap: true },
-  eml: { connectionLimit: -1, owner: "postgres", bootstrap: true },
-  fin: { connectionLimit: -1, owner: "postgres", bootstrap: true },
-  "go-example": { connectionLimit: -1, owner: "postgres", bootstrap: true },
-  grafana: { connectionLimit: -1, owner: "grafana", bootstrap: true },
-  immich: { connectionLimit: -1, owner: "postgres", bootstrap: true },
+  cal: { connectionLimit: -1, owner: "postgres", bootstrap: false },
+  eml: { connectionLimit: -1, owner: "postgres", bootstrap: false },
+  fin: { connectionLimit: -1, owner: "postgres", bootstrap: false },
+  "go-example": { connectionLimit: -1, owner: "postgres", bootstrap: false },
+  grafana: { connectionLimit: -1, owner: "grafana", bootstrap: false },
+  immich: { connectionLimit: -1, owner: "postgres", bootstrap: false },
   "instalock-server": {
     connectionLimit: -1,
     owner: "postgres",
-    bootstrap: true,
+    bootstrap: false,
   },
   "instalock-server-staging": {
     connectionLimit: -1,
     owner: "postgres",
-    bootstrap: true,
+    bootstrap: false,
   },
-  ntfy: { connectionLimit: -1, owner: "postgres", bootstrap: true },
-  seerr: { connectionLimit: -1, owner: "postgres", bootstrap: true },
+  ntfy: { connectionLimit: -1, owner: "postgres", bootstrap: false },
+  seerr: { connectionLimit: -1, owner: "postgres", bootstrap: false },
   "springboot-demo": {
     connectionLimit: -1,
     owner: "postgres",
-    bootstrap: true,
+    bootstrap: false,
   },
-  vaultwarden: { connectionLimit: -1, owner: "postgres", bootstrap: true },
+  vaultwarden: { connectionLimit: -1, owner: "postgres", bootstrap: false },
 } as const satisfies Record<DatabaseName, PgDatabase>;
