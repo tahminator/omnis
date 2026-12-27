@@ -22,4 +22,10 @@ export const env = {
     // PAT
     token: required("GITHUB_PAT"),
   },
+  postgres: {
+    host: required("POSTGRES_HOST"),
+    port: Number(required("POSTGRES_PORT")),
+    username: required("POSTGRES_USERNAME"),
+    password: required("POSTGRES_PASSWORD"),
+  },
 } as const;
