@@ -19,6 +19,8 @@ const sharedSecrets = await envClient.readFromEnv("secrets.yaml", {
   baseDir: import.meta.dir,
 });
 
+export const sharedActionsSecretNames = new Set(Object.keys(sharedSecrets));
+
 /**
  * Personal accounts have no organization-wide Actions secrets, so each "shared"
  * secret is fanned out to every repository as a per-repository Actions secret.

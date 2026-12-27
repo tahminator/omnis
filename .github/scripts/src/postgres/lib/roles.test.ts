@@ -53,3 +53,15 @@ test("every role manifest uses a valid Kubernetes object name", () => {
     }
   }
 });
+
+test("every role CI secret prefix is valid and targets its own secret names", () => {
+  const targets = PG_ROLES.flatMap((r) =>
+    (r.ciSecrets ?? []).map(({ repository, prefix }) => {
+      expect(prefix).toMatch(/^[A-Z][A-Z0-9_]*$/);
+      expect(prefix.startsWith("GITHUB_")).toBe(false);
+      return `${repository}/${prefix}`;
+    }),
+  );
+
+  expect(new Set(targets).size).toBe(targets.length);
+});
