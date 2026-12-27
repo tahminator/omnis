@@ -17,13 +17,15 @@ const SECRET_PREFIX = /^[A-Z][A-Z0-9_]*$/;
 const isRepositoryName = (name: string): name is GithubRepositoryName =>
   name in REPOSITORIES;
 
-const credentialSecrets = (role: PgRoleArgs, password: string) => ({
+const connectionSecrets = (role: PgRoleArgs, password: string) => ({
+  HOST: env.postgres.host,
+  PORT: String(env.postgres.port),
   USERNAME: role.name,
   PASSWORD: password,
 });
 
 /**
- * Publishes each login role's credentials as `<prefix>_USERNAME` and `<prefix>_PASSWORD`
+ * Publishes each login role's connection credentials as `<prefix>_{HOST,PORT,USERNAME,PASSWORD}`
  * Actions secrets on the repositories listed in its `ciSecrets`. Roles without a password in
  * `secrets.yaml` publish nothing.
  */
@@ -45,7 +47,7 @@ export const pgRoleCiSecrets = ROLES.flatMap((role: PgRoleArgs) => {
       );
     }
 
-    return Object.entries(credentialSecrets(role, password)).map(
+    return Object.entries(connectionSecrets(role, password)).map(
       ([suffix, value]) => {
         const secretName = `${prefix}_${suffix}`;
         if (
