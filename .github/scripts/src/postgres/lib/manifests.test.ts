@@ -3,7 +3,12 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 
-import { renderSecretManifest, writePasswordToManifest } from "./manifests";
+import {
+  CLUSTER_POSTGRES,
+  connectionValues,
+  renderSecretManifest,
+  writeValuesToManifest,
+} from "./manifests";
 
 let manifestsDir: string;
 
@@ -19,79 +24,100 @@ const manifest = {
   directory: "base/production/cal",
   secretName: "cal-production-secrets",
   namespace: "production",
+  database: "cal",
 };
 
-function fakeSops(current?: string) {
+const values = connectionValues("forthepeople-sa", manifest, "pw");
+
+function fakeSops(current?: Record<string, unknown>) {
   return {
-    get: mock(async (_args: unknown) => current),
+    decryptJson: mock(async (_args: unknown): Promise<unknown> => current),
     set: mock(async (_args: unknown) => {}),
     encryptToFile: mock(async (_args: unknown) => {}),
   };
 }
 
-test("an existing secrets file gets POSTGRES_PASSWORD set in place", async () => {
+async function writeExistingFile() {
   await Bun.write(
     path.join(manifestsDir, manifest.directory, "secrets.yaml"),
     "x",
   );
-  const sops = fakeSops();
+}
+
+test("connectionValues points the app at the in-cluster Postgres as the role", () => {
+  expect(values).toEqual({
+    POSTGRES_HOST: CLUSTER_POSTGRES.host,
+    POSTGRES_PORT: CLUSTER_POSTGRES.port,
+    POSTGRES_DATABASE: "cal",
+    POSTGRES_USERNAME: "forthepeople-sa",
+    POSTGRES_PASSWORD: "pw",
+  });
+});
+
+test("an existing secrets file only gets the keys whose value differs", async () => {
+  await writeExistingFile();
+  const sops = fakeSops({
+    DATABASE_URL: "postgres://other",
+    POSTGRES_PASSWORD: "pw",
+    POSTGRES_HOST: CLUSTER_POSTGRES.host,
+    POSTGRES_PORT: 5432,
+  });
 
   expect(
-    await writePasswordToManifest({
-      manifestsDir,
-      manifest,
-      password: "pw",
-      sops,
-    }),
-  ).toEqual({ file: "base/production/cal/secrets.yaml", created: false });
-  expect(sops.set.mock.calls).toEqual([
-    [
-      {
-        file: "base/production/cal/secrets.yaml",
-        index: '["stringData"]["POSTGRES_PASSWORD"]',
-        value: "pw",
-        cwd: manifestsDir,
-      },
-    ],
+    await writeValuesToManifest({ manifestsDir, manifest, values, sops }),
+  ).toEqual({
+    file: "base/production/cal/secrets.yaml",
+    created: false,
+    keys: ["POSTGRES_PORT", "POSTGRES_DATABASE", "POSTGRES_USERNAME"],
+  });
+  expect(sops.set.mock.calls.map(([args]) => args)).toEqual([
+    {
+      file: "base/production/cal/secrets.yaml",
+      index: '["stringData"]["POSTGRES_PORT"]',
+      value: "5432",
+      cwd: manifestsDir,
+    },
+    {
+      file: "base/production/cal/secrets.yaml",
+      index: '["stringData"]["POSTGRES_DATABASE"]',
+      value: "cal",
+      cwd: manifestsDir,
+    },
+    {
+      file: "base/production/cal/secrets.yaml",
+      index: '["stringData"]["POSTGRES_USERNAME"]',
+      value: "forthepeople-sa",
+      cwd: manifestsDir,
+    },
   ]);
   expect(sops.encryptToFile).not.toHaveBeenCalled();
 });
 
-test("an existing secrets file that already holds the password is left alone", async () => {
-  await Bun.write(
-    path.join(manifestsDir, manifest.directory, "secrets.yaml"),
-    "x",
-  );
-  const sops = fakeSops("pw");
+test("an existing secrets file that already holds every value is left alone", async () => {
+  await writeExistingFile();
+  const sops = fakeSops({ ...values, OTHER: "x" });
 
   expect(
-    await writePasswordToManifest({
-      manifestsDir,
-      manifest,
-      password: "pw",
-      sops,
-    }),
+    await writeValuesToManifest({ manifestsDir, manifest, values, sops }),
   ).toBeNull();
   expect(sops.set).not.toHaveBeenCalled();
-  expect(sops.encryptToFile).not.toHaveBeenCalled();
 });
 
 test("a missing secrets file is created as an encrypted Secret", async () => {
   const sops = fakeSops();
 
   expect(
-    await writePasswordToManifest({
-      manifestsDir,
-      manifest,
-      password: "pw",
-      sops,
-    }),
-  ).toEqual({ file: "base/production/cal/secrets.yaml", created: true });
+    await writeValuesToManifest({ manifestsDir, manifest, values, sops }),
+  ).toEqual({
+    file: "base/production/cal/secrets.yaml",
+    created: true,
+    keys: Object.keys(values),
+  });
   expect(sops.encryptToFile.mock.calls).toEqual([
     [
       {
         file: "base/production/cal/secrets.yaml",
-        content: renderSecretManifest(manifest, "pw"),
+        content: renderSecretManifest(manifest, values),
         cwd: manifestsDir,
       },
     ],
@@ -99,17 +125,22 @@ test("a missing secrets file is created as an encrypted Secret", async () => {
   expect(sops.set).not.toHaveBeenCalled();
 });
 
-test("renderSecretManifest produces a Secret holding only the password", () => {
-  expect(Bun.YAML.parse(renderSecretManifest(manifest, "a: b#c"))).toEqual({
+test("renderSecretManifest produces a Secret holding exactly the given values", () => {
+  expect(
+    Bun.YAML.parse(renderSecretManifest(manifest, { A: "a: b#c", B: "5432" })),
+  ).toEqual({
     apiVersion: "v1",
     kind: "Secret",
     metadata: { name: "cal-production-secrets", namespace: "production" },
     type: "Opaque",
-    stringData: { POSTGRES_PASSWORD: "a: b#c" },
+    stringData: { A: "a: b#c", B: "5432" },
   });
   expect(
     Bun.YAML.parse(
-      renderSecretManifest({ directory: "d", secretName: "s" }, "pw"),
+      renderSecretManifest(
+        { directory: "d", secretName: "s", database: "d" },
+        {},
+      ),
     ),
   ).toMatchObject({ metadata: { name: "s" } });
 });
