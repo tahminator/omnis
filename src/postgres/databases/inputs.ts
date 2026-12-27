@@ -6,7 +6,8 @@ type PgDatabase = {
   connectionLimit: number;
   /**
    * `postgres` is the superuser the provider connects as. Once imported, changing
-   * the owner also reassigns every object inside the database to the new owner.
+   * the owner also reassigns every object inside the database to the new owner,
+   * except away from `postgres`, which needs a manual transfer first (see README).
    */
   owner: "postgres" | PgRole;
   /**
