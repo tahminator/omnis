@@ -19,6 +19,7 @@ type PgDatabase = {
 };
 
 export const DATABASES = {
+  auth: { connectionLimit: -1, owner: "forthepeople-sa", bootstrap: false },
   cal: { connectionLimit: -1, owner: "forthepeople-sa", bootstrap: false },
   eml: { connectionLimit: -1, owner: "forthepeople-sa", bootstrap: false },
   fin: { connectionLimit: -1, owner: "forthepeople-sa", bootstrap: false },
