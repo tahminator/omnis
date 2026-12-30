@@ -42,6 +42,7 @@ export const DATABASES = {
     owner: "forthepeople-sa",
     bootstrap: false,
   },
+  spot: { connectionLimit: -1, owner: "forthepeople-sa", bootstrap: false },
   "springboot-demo": {
     connectionLimit: -1,
     owner: "postgres",
