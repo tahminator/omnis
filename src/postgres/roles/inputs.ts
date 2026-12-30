@@ -82,12 +82,14 @@ export const ROLES = [
     ciSecrets: [
       { repository: "forthepeople", prefix: "PRODUCTION_MIGRATION_DATABASE" },
     ],
-    manifests: (["cal", "eml", "fin", "sklcreds"] as const).map((app) => ({
-      directory: `base/production/${app}`,
-      secretName: `${app}-production-secrets`,
-      namespace: "production",
-      database: app,
-    })),
+    manifests: (["cal", "eml", "fin", "sklcreds", "spot"] as const).map(
+      (app) => ({
+        directory: `base/production/${app}`,
+        secretName: `${app}-production-secrets`,
+        namespace: "production",
+        database: app,
+      }),
+    ),
   },
 ] as const satisfies PgRoleArgs[];
 
