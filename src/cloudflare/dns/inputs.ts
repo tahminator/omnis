@@ -210,6 +210,10 @@ export const RECORDS = {
         value: K8S_IP_ADDR,
       },
       {
+        name: "media2",
+        value: K8S_IP_ADDR,
+      },
+      {
         name: "eml",
         value: K8S_IP_ADDR,
       },
